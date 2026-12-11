@@ -82,7 +82,10 @@ roor model <id> --json               # what one model takes, and its prices
 
 ## The price, every time
 
-Price every request before making it. It is free.
+Price every request before making it. It is free. `roor cost` takes the
+whole command it prices, prompt included: the kind, then the prompt in
+quotes, then the same flags (`roor cost image "<prompt>" -m <id> …`). Only
+the word `cost` is added.
 
 ```bash
 roor cost image "<prompt>" -m <id> --aspect 16:9 --size 2K      # the flags you will use

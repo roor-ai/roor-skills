@@ -101,9 +101,10 @@ the product, true-to-life colours, no text, no watermark
 
 ## 5. Make it
 
-One shot:
+One shot, priced first (the same prompt and flags):
 
 ```bash
+roor cost image "<prompt>" -m <id> --aspect 1:1 --size 2K
 roor image "<prompt>" -m <id> --aspect 1:1 --size 2K [--ref ./product.jpg] -o ./roor-photoshoot --json
 ```
 
