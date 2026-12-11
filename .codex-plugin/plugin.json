@@ -1,0 +1,47 @@
+{
+  "name": "roor",
+  "version": "0.1.0",
+  "description": "Make pictures, video, speech, dubbing and 3D with roor from your coding agent, through the roor CLI: the core roor skill plus product photoshoot, product ad, video dubbing and social media sets.",
+  "author": {
+    "name": "roor",
+    "url": "https://roor.ai"
+  },
+  "homepage": "https://roor.ai",
+  "repository": "https://github.com/roor-ai/roor-skills",
+  "license": "MIT",
+  "keywords": [
+    "roor",
+    "image-generation",
+    "video-generation",
+    "ai-image",
+    "ai-video",
+    "product-photography",
+    "dubbing",
+    "text-to-speech",
+    "social-media",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "roor",
+    "shortDescription": "Pictures, video and audio",
+    "longDescription": "roor skills turn your agent into a production assistant: it makes pictures, video, speech, sound, dubbing and 3D with your roor credits through the roor CLI, checks the price before it spends, saves the files next to your work and tells you what it cost. Includes a product photoshoot, a product ad clip, dubbing a video into other languages, and one idea in every social media shape.",
+    "developerName": "roor",
+    "category": "Design",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://roor.ai",
+    "privacyPolicyURL": "https://roor.ai/privacy-policy",
+    "termsOfServiceURL": "https://roor.ai/terms-and-conditions",
+    "defaultPrompt": [
+      "Make a product photo of this bottle with roor",
+      "Turn this product photo into a 5 second ad",
+      "Dub this video into Spanish and German"
+    ],
+    "brandColor": "#0B8A75",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/logo.png"
+  }
+}

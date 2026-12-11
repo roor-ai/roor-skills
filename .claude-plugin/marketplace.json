@@ -1,0 +1,22 @@
+{
+  "name": "roor",
+  "description": "roor's official plugin: agent skills for making pictures, video and audio with roor.",
+  "owner": {
+    "name": "roor",
+    "url": "https://roor.ai"
+  },
+  "plugins": [
+    {
+      "name": "roor",
+      "displayName": "roor",
+      "source": "./",
+      "description": "Make pictures, video, speech, dubbing and 3D with roor through the roor CLI.",
+      "category": "design",
+      "tags": [
+        "image",
+        "video",
+        "audio"
+      ]
+    }
+  ]
+}

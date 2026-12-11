@@ -1,0 +1,39 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Skills, manifests, evals and every roor command line
+    runs-on: ubuntu-latest
+    env:
+      DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The roor CLI from its own repository: every `roor …` line in the
+      # skills and evals is run through it, signed out, so a flag the CLI
+      # does not have fails here. Nothing reaches a roor server.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: roor-ai/roor-cli
+          path: .roor-cli
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build the roor CLI
+        working-directory: .roor-cli
+        run: npm ci && npm run build
+      - name: Check
+        run: ROOR_BIN="$PWD/.roor-cli/dist/cli.js" node scripts/check.mjs
+      - name: The skills CLI finds every skill
+        run: |
+          found=$(npx -y skills@1.10.1 add ./ --list 2>&1 | grep -cE '^│    roor(-[a-z-]+)?$' || true)
+          want=$(ls -d skills/*/ | wc -l)
+          echo "skills found: $found of $want"
+          test "$found" -eq "$want"

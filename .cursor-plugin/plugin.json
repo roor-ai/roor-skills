@@ -1,0 +1,26 @@
+{
+  "name": "roor",
+  "displayName": "roor",
+  "version": "0.1.0",
+  "description": "Make pictures, video, speech, dubbing and 3D with roor from your coding agent, through the roor CLI: the core roor skill plus product photoshoot, product ad, video dubbing and social media sets.",
+  "author": {
+    "name": "roor"
+  },
+  "homepage": "https://roor.ai",
+  "repository": "https://github.com/roor-ai/roor-skills",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "roor",
+    "image-generation",
+    "video-generation",
+    "ai-image",
+    "ai-video",
+    "product-photography",
+    "dubbing",
+    "text-to-speech",
+    "social-media",
+    "agent-skills"
+  ],
+  "skills": "./skills/"
+}
