@@ -35,9 +35,11 @@ jobs:
         run: |
           out=$(NO_COLOR=1 npx -y skills@1.10.1 add ./ --list 2>&1 | sed 's/\x1b\[[0-9;]*m//g') || { echo "$out"; exit 1; }
           echo "$out"
+          # One line per skill name once the box drawing is stripped.
+          names=$(echo "$out" | sed -E 's/^[^A-Za-z]+//; s/[[:space:]]+$//')
           missing=0
           for d in skills/*/; do
             name=$(basename "$d")
-            echo "$out" | grep -qE "^[^a-z]*${name}[[:space:]]*$" || { echo "::error::skills CLI did not list $name"; missing=1; }
+            echo "$names" | grep -qxF "$name" || { echo "::error::skills CLI did not list $name"; missing=1; }
           done
           exit $missing
