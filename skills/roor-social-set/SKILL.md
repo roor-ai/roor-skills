@@ -9,15 +9,17 @@ description: |
   YouTube, LinkedIn, X or Facebook sizes, a campaign set, story and feed
   versions, a thumbnail plus a post, or to resize or adapt an image for
   social media.
-  Not for: one single image (roor), product packshots and store photos
-  (roor-product-photoshoot), a product ad video (roor-product-ad).
-allowed-tools: Bash
+  Not for: one single image (roor), product packshots, store photos or a
+  single product banner (roor-product-photoshoot), a product ad video
+  (roor-product-ad).
+allowed-tools: Bash(roor --version) Bash(roor whoami *) Bash(roor models *) Bash(roor model *) Bash(roor cost *) Bash(roor take *) Bash(roor takes *) Bash(roor voices *)
 ---
 
 # roor social set
 
-Makes one look in many shapes with the `roor` CLI. Read the `roor` skill
-for sign-in, prices, exit codes and reporting.
+Makes one look in many shapes with the `roor` CLI. The core `roor` skill
+(`../roor/SKILL.md`; `roor:roor` in the Claude Code plugin) has sign-in,
+prices, exit codes, where files are saved and how to report.
 
 ## Step 0
 
@@ -73,7 +75,10 @@ other shape copies it.
 
 ## 5. The other shapes, from the master
 
-Use the master as the reference so subject, colours, light and style match:
+Use the master as the reference so subject, colours, light and style match.
+(When the user brings their own picture instead, upload it once with
+`roor upload <file> --json` and use `--ref asset:<asset id>` for every
+shape.)
 
 ```bash
 roor image "The scene in @image1, recomposed for a tall 9:16 frame: same subject, colours, light and style; extend the background upward and downward; nothing new added; no text" -m <id> --aspect 9:16 --ref take:<master id> -o ./roor-social --json

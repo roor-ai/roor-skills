@@ -11,13 +11,14 @@ description: |
   markets.
   Not for: writing a new voiceover from a script (roor, audio speak),
   making a new video (roor-product-ad or roor).
-allowed-tools: Bash
+allowed-tools: Bash(roor --version) Bash(roor whoami *) Bash(roor models *) Bash(roor model *) Bash(roor cost *) Bash(roor take *) Bash(roor takes *) Bash(roor voices *)
 ---
 
 # roor dub a video
 
-Dubs a video with `roor audio dub`. Read the `roor` skill for sign-in,
-prices, exit codes and reporting.
+Dubs a video with `roor audio dub`. The core `roor` skill
+(`../roor/SKILL.md`; `roor:roor` in the Claude Code plugin) has sign-in,
+prices, exit codes, where files are saved and how to report.
 
 ## Step 0
 
@@ -41,18 +42,26 @@ one if it does). From its `audio` block:
   Europe, and say which.
 - `video.min_seconds` / `video.max_seconds`: the length it accepts. If the
   video is longer, say so; offer to dub the first part if the user cuts it.
-- `notes`: read them; roor lists limits there, such as which spoken
-  languages it can translate from. Today that is **English and Chinese**:
-  a video spoken in another language cannot be dubbed yet. Say so plainly.
+- **The speech in the video must be English or Chinese**: roor's dubbing
+  translates from those two today. A video spoken in another language
+  cannot be dubbed yet; say so plainly and spend nothing. (`audio.languages`
+  is the list for speech, not the languages dubbing reads.)
 
-The video can be a local file (MP4 or MOV; it is uploaded), a web address,
-or a roor take (`take:<id>`). If `ffprobe` is installed, check its length
-first: `ffprobe -v error -show_entries format=duration -of csv=p=0 <file>`.
+The video can be a local file (MP4 or MOV), a web address, or a roor take
+(`take:<id>`). If `ffprobe` is installed, check its length first:
+`ffprobe -v error -show_entries format=duration -of csv=p=0 <file>`.
+
+A local file is uploaded by every command that names it, and videos are
+big: upload it once and use its id for the price check and every language.
+
+```bash
+roor upload ./video.mp4 --json          # { "assets": [ { "id": "cm…" } ] }
+```
 
 ## 2. Price every language
 
 ```bash
-roor cost audio dub ./video.mp4 --to es-MX
+roor cost audio dub asset:<asset id> --to es-MX
 ```
 
 The price depends on the video's length, not the language, so one check
@@ -72,22 +81,28 @@ ask once. "Dubbing 48 s into Spanish (Mexico) and German is ✦420 each,
 
 ## 4. Dub
 
-One language per command, one after another:
+One language per command:
 
 ```bash
-roor audio dub ./video.mp4 --to es-MX --return-video --glossary "roor=roor" -o ./roor-dub/es-MX --json
-roor audio dub ./video.mp4 --to de --return-video --glossary "roor=roor" -o ./roor-dub/de --json
+roor audio dub asset:<asset id> --to es-MX --return-video --glossary "roor=roor" -o ./roor-dub/es-MX --json
+roor audio dub asset:<asset id> --to de --return-video --glossary "roor=roor" -o ./roor-dub/de --json
 ```
 
 - `--return-video` gives back the video with the new voice. Without it you
   get the audio track only (for an editor who will mix it).
 - Dubbing a long video can take ten minutes or more. For more than one
-  language, add `--async` to each command so they run side by side, note
-  each take id, then `roor take <id> --wait -o ./roor-dub/<lang> --json`
-  for each in turn.
+  language, start them side by side with `--async` **in place of** `-o`
+  (the two do not go together), and write each take id down before the
+  next command:
+
+  ```bash
+  roor audio dub asset:<asset id> --to es-MX --return-video --async --json
+  roor take <take id> --wait -o ./roor-dub/es-MX --json
+  ```
+
 - If a command times out (exit 6), the dub is still running: wait on its
-  take id; do not start it again with different flags (that would be a new
-  charge; the identical command is free to repeat).
+  take id with `roor take`. Never start a language again to "retry" it;
+  if an id is lost, find it with `roor takes --kind audio --limit 10 --json`.
 
 ## 5. Report
 

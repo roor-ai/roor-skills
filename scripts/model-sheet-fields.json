@@ -1,0 +1,10 @@
+{
+  "_about": "Field paths of `roor model <id> --json` (roor's get_model tool) that the skills may name as options.x, audio.x, custom_size.x or seconds.x. Update when roor adds or renames a field; scripts/check.mjs fails on any other dotted path.",
+  "options": ["max_prompt_chars", "seed", "transparent_background", "cut_out_from_one_see_through_picture", "image_set_max", "output_formats", "vector_output", "edits_photos", "mark_edit", "fast_prompt", "layers", "sound", "negative_prompt", "camera_fixed", "draft", "continues_a_clip", "input_required"],
+  "options.draft": ["finals", "days", "made_at"],
+  "options.sound": ["default_on", "effects", "music", "speech", "voice_reference", "priced"],
+  "audio": ["tasks", "lengths", "default_length", "voices", "video", "split", "languages", "dub_languages", "dub_enhancement", "formats", "sample_rates"],
+  "audio.video": ["min_seconds", "max_seconds"],
+  "custom_size": ["min_pixels", "max_pixels"],
+  "seconds": ["min", "max", "stops", "default"]
+}

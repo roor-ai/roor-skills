@@ -12,10 +12,11 @@
 
 import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 
-const root = join(dirname(new URL(import.meta.url).pathname), "..");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const fail = (where, what) => errors.push(`${where}: ${what}`);
 const json = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -89,6 +90,16 @@ for (const dir of skills) {
   if (n !== 5) fail(path, `has ${n} prompts, not 5`);
 }
 
+// ── model sheet fields named in the text ─────────────────────────────
+const FIELDS = json("scripts/model-sheet-fields.json");
+for (const [path, text] of Object.entries(texts))
+  for (const m of text.matchAll(/`((?:options|audio|custom_size|seconds)(?:\.[a-z_]+)+)/g)) {
+    const parts = m[1].split(".");
+    const parent = parts.slice(0, -1).join(".");
+    if (!FIELDS[parent]?.includes(parts.at(-1)))
+      fail(path, `names a model field roor does not have: ${m[1]} (scripts/model-sheet-fields.json)`);
+  }
+
 // ── every `roor …` line, through the real CLI ─────────────────────────
 function commandLines(text) {
   const out = [];
@@ -101,6 +112,13 @@ function commandLines(text) {
     }
   }
   return out;
+}
+
+// `roor …` written inline in prose: often a fragment, so only a flag the
+// CLI does not have, or flags that cannot go together, fail.
+function inlineCommands(text) {
+  const prose = text.replace(/```[\s\S]*?```/g, "");
+  return [...prose.matchAll(/`(roor [^`]+)`/g)].map((m) => m[1]);
 }
 
 function tokens(line) {
@@ -130,8 +148,12 @@ let ran = 0;
 if (bin) {
   const work = mkdtempSync(join(tmpdir(), "roor-skills-check-"));
   const config = mkdtempSync(join(tmpdir(), "roor-skills-config-"));
-  for (const [path, text] of Object.entries(texts)) {
-    for (const line of commandLines(text)) {
+  const jobs = Object.entries(texts).flatMap(([path, text]) => [
+    ...commandLines(text).map((line) => ({ path, line, inline: false })),
+    ...inlineCommands(text).map((line) => ({ path, line, inline: true })),
+  ]);
+  {
+    for (const { path, line, inline } of jobs) {
       if (/\|\||&&|\s\|\s/.test(line)) continue; // shell plumbing, not one command
       // Placeholders first (they may hold spaces), then optional brackets.
       const plain = line.replace(/<[^>]+>/g, "cmxexample0001").replace(/\[([^\]"]*)\]/g, "$1");
@@ -152,6 +174,11 @@ if (bin) {
         timeout: 15000,
       });
       ran++;
+      const why = (r.stderr || r.stdout).trim().split("\n")[0];
+      if (inline) {
+        if (r.status === 2 && /Unknown option|not both/.test(why)) fail(path, `\`${line}\` -> ${why}`);
+        continue;
+      }
       if (r.status !== 3)
         fail(path, `\`${line}\` -> exit ${r.status}: ${(r.stderr || r.stdout).trim().split("\n")[0]}`);
     }

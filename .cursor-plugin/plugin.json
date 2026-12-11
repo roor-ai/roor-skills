@@ -9,7 +9,7 @@
   "homepage": "https://roor.ai",
   "repository": "https://github.com/roor-ai/roor-skills",
   "license": "MIT",
-  "logo": "assets/logo.png",
+  "logo": "./assets/logo.png",
   "keywords": [
     "roor",
     "image-generation",

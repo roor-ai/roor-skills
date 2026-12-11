@@ -9,17 +9,18 @@ description: |
   e-commerce or Amazon/Shopify image, lifestyle photo of a product, studio
   shot, hero image or banner for a product, or "a photoshoot" of something
   they sell.
-  Not for: a product video or ad clip (roor-product-ad), the same image in
-  every social media shape (roor-social-set), pictures without a product
-  (roor).
-allowed-tools: Bash
+  Not for: a product video or ad clip (roor-product-ad), one campaign
+  picture in several social media shapes (roor-social-set), pictures
+  without a product (roor). A single banner of a product is this skill.
+allowed-tools: Bash(roor --version) Bash(roor whoami *) Bash(roor models *) Bash(roor model *) Bash(roor cost *) Bash(roor take *) Bash(roor takes *) Bash(roor voices *)
 ---
 
 # roor product photoshoot
 
-Turns a product into sellable photos with the `roor` CLI. Read the `roor`
-skill for sign-in, prices, exit codes and reporting; this skill adds the
-photography.
+Turns a product into sellable photos with the `roor` CLI. The core `roor`
+skill (`../roor/SKILL.md`; `roor:roor` in the Claude Code plugin) has
+sign-in, prices, exit codes, where files are saved and how to report; this
+skill adds the photography.
 
 ## Step 0
 
@@ -47,9 +48,9 @@ roor model <id> --json
 
 - **With a product photo:** pick a model that accepts picture references
   (`references` allows images); prefer the `recommended` one if it does.
-  An `"edit"` model (`use: "edit"`) is the right choice for "put my product
-  on a marble table" when the user wants the original photo changed rather
-  than a new photo made around it.
+  When the user wants their original photo changed ("put my product on a
+  marble table") rather than a new photo made around the product, pick one
+  with `options.edits_photos: true`.
 - **Without a photo:** the `recommended` image model.
 - Pick a shape from the model's `aspect_ratios`: 1:1 for marketplaces and
   catalogues, 4:5 or 3:4 for social feeds, 16:9 or 21:9 for banners. If the
@@ -72,7 +73,7 @@ take so a bad one can be redone alone:
 
 Price the whole list with `roor cost` (one per shot; same model and size
 means the same price), tell the user the total and the balance, and wait for
-a yes.
+a yes. A single shot is priced too, and made at once if it is ✦100 or less.
 
 ## 4. Writing the prompt
 
@@ -106,9 +107,15 @@ One shot:
 roor image "<prompt>" -m <id> --aspect 1:1 --size 2K [--ref ./product.jpg] -o ./roor-photoshoot --json
 ```
 
-A photoshoot: one command per shot, the same `--ref`, one after another (the
-reference uploads once and is reused). Use `-n 2` on a shot only when the
-user wants a choice.
+A photoshoot: upload the product photo once, then one command per shot
+with that id, one after another:
+
+```bash
+roor upload ./product.jpg --json
+roor image "<prompt>" -m <id> --aspect 1:1 --size 2K --ref asset:<asset id> -o ./roor-photoshoot --json
+```
+
+Use `-n 2` on a shot only when the user wants a choice.
 
 ## 6. Check and report
 

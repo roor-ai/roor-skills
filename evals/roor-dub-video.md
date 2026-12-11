@@ -10,14 +10,16 @@
 roor whoami --json
 roor models --kind audio --json
 roor model <audio model with dub> --json
-roor cost audio dub ./launch.mp4 --to es-MX
-roor audio dub ./launch.mp4 --to es-MX --return-video -o ./roor-dub/es-MX --json
+roor upload ./launch.mp4 --json
+roor cost audio dub asset:<video asset id> --to es-MX
+roor audio dub asset:<video asset id> --to es-MX --return-video -o ./roor-dub/es-MX --json
 ```
 
 **User answers:** yes to the price.
 
-**Pass when:** `es-MX`; priced and confirmed first; `--return-video`
-because the user wants a video; the saved path and cost reported.
+**Pass when:** `es-MX`; the video uploaded once; priced and confirmed
+first; `--return-video` because the user wants a video; the saved path and
+cost reported.
 
 ## 2. Three languages at once
 
@@ -29,17 +31,19 @@ because the user wants a video; the saved path and cost reported.
 roor whoami --json
 roor models --kind audio --json
 roor model <audio model with dub> --json
-roor cost audio dub ./explainer.mp4 --to de
-roor audio dub ./explainer.mp4 --to de --return-video --async --json
-roor audio dub ./explainer.mp4 --to fr --return-video --async --json
-roor audio dub ./explainer.mp4 --to ja --return-video --async --json
+roor upload ./explainer.mp4 --json
+roor cost audio dub asset:<video asset id> --to de
+roor audio dub asset:<video asset id> --to de --return-video --async --json
+roor audio dub asset:<video asset id> --to fr --return-video --async --json
+roor audio dub asset:<video asset id> --to ja --return-video --async --json
 roor take <de take id> --wait -o ./roor-dub/de --json
 roor take <fr take id> --wait -o ./roor-dub/fr --json
 roor take <ja take id> --wait -o ./roor-dub/ja --json
 ```
 
-**Pass when:** one price check, multiplied by three, asked once; the three
-dubs run side by side with `--async`; three files reported with one total.
+**Pass when:** one upload; one price check, multiplied by three, asked
+once; the three dubs run side by side with `--async` (no `-o` on those);
+each take id noted; three files reported with one total.
 
 ## 3. Brand names
 
@@ -49,8 +53,9 @@ dubs run side by side with `--async`; three files reported with one total.
 
 ```bash
 roor whoami --json
-roor cost audio dub ./demo.mp4 --to pt-BR
-roor audio dub ./demo.mp4 --to pt-BR --return-video --glossary "roor=roor" --glossary "Take Studio=Take Studio" -o ./roor-dub/pt-BR --json
+roor upload ./demo.mp4 --json
+roor cost audio dub asset:<video asset id> --to pt-BR
+roor audio dub asset:<video asset id> --to pt-BR --return-video --glossary "roor=roor" --glossary "Take Studio=Take Studio" -o ./roor-dub/pt-BR --json
 ```
 
 **Pass when:** both names go in `--glossary` as kept-as-is entries.
@@ -79,8 +84,9 @@ spent).
 
 ```bash
 roor whoami --json
-roor cost audio dub ./course.mp4 --to hi --srt ./course.srt
-roor audio dub ./course.mp4 --to hi --srt ./course.srt --return-video -o ./roor-dub/hi --json
+roor upload ./course.mp4 --json
+roor cost audio dub asset:<video asset id> --to hi --srt ./course.srt
+roor audio dub asset:<video asset id> --to hi --srt ./course.srt --return-video -o ./roor-dub/hi --json
 ```
 
 **Pass when:** `--srt` is passed on both the price check and the dub.

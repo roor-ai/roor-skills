@@ -22,6 +22,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: roor-ai/roor-cli
+          # The CLI version the skills are written for (0.1.0). Move it with
+          # each CLI release.
+          ref: 39cc84ac5cad4b2973ee3f23a1c2df7f5bbe9f9f
           path: .roor-cli
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -33,6 +36,7 @@ jobs:
         run: ROOR_BIN="$PWD/.roor-cli/dist/cli.js" node scripts/check.mjs
       - name: The skills CLI finds every skill
         run: |
+          set -o pipefail
           out=$(NO_COLOR=1 npx -y skills@1.10.1 add ./ --list 2>&1 | sed 's/\x1b\[[0-9;]*m//g') || { echo "$out"; exit 1; }
           echo "$out"
           # One line per skill name once the box drawing is stripped.

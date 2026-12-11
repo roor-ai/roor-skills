@@ -38,6 +38,7 @@ one", it runs:
 ```bash
 roor whoami --json
 roor models --kind image --json
+roor cost image "a matte green matcha tin with a bamboo lid on a light stone surface" -m <image model> --aspect 9:16 --size 2K
 roor image "a matte green matcha tin with a bamboo lid on a light stone surface, soft daylight; commercial product photography, no text" -m <image model> --aspect 9:16 --size 2K -o ./roor-ad --json
 roor cost video "slow orbit around the tin, steam rising from a cup beside it; the product stays exactly as in the first frame, no text" -m <video model> --start take:<image take id> --duration 5 --aspect 9:16
 ```

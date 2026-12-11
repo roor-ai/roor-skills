@@ -9,14 +9,16 @@ description: |
   video, a reel or short for a product, "animate my product photo", or a
   video ad for something they sell.
   Not for: still product photos (roor-product-photoshoot), dubbing an
-  existing video (roor-dub-video), videos without a product (roor).
-allowed-tools: Bash
+  existing video (roor-dub-video), videos without a product (roor), a
+  social set whose Story merely moves (roor-social-set).
+allowed-tools: Bash(roor --version) Bash(roor whoami *) Bash(roor models *) Bash(roor model *) Bash(roor cost *) Bash(roor take *) Bash(roor takes *) Bash(roor voices *)
 ---
 
 # roor product ad
 
-Makes a short ad from a product with the `roor` CLI. Read the `roor` skill
-for sign-in, prices, exit codes and reporting.
+Makes a short ad from a product with the `roor` CLI. The core `roor` skill
+(`../roor/SKILL.md`; `roor:roor` in the Claude Code plugin) has sign-in,
+prices, exit codes, where files are saved and how to report.
 
 ## Step 0
 
@@ -34,8 +36,8 @@ Work out, asking only for what is missing (one question at a time):
 - **Where it runs**, which sets the shape: 9:16 for Reels, Shorts and
   TikTok; 1:1 or 4:5 for feeds; 16:9 for YouTube and websites.
 - **Length:** 5 s by default; up to 10 s when asked and offered.
-- **Sound:** silent, the model's own sound (`--audio`, where offered), or a
-  voiceover script.
+- **Sound:** silent, the model's own sound (`--audio`, where the model's
+  `options.sound` is not null), or a voiceover script.
 
 ## 2. The model
 
@@ -47,7 +49,8 @@ roor model <id> --json
 Pick a model with `start_frame: true` whose `aspect_ratios` has the shape
 and whose `seconds` covers the length; prefer the `recommended` one. Note
 `resolutions` (720p is the usual draft-and-share size, 1080p for final
-delivery) and whether it makes sound (`audio`).
+delivery) and whether it makes sound (`options.sound`: null is silent;
+`priced: true` means sound costs more).
 
 ## 3. Price, draft, then final
 

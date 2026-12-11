@@ -31,12 +31,13 @@ reference.
 ```bash
 roor whoami --json
 roor models --kind image --json
+roor cost image "a crusty sourdough loaf on a floured board" -m <image model> --aspect 9:16
 roor image "a crusty sourdough loaf on a floured board, warm kitchen light, flour in the air" -m <image model> --aspect 9:16 -o ./roor-social --json
 roor image "The scene in @image1, recomposed for a wide 16:9 frame: tighter crop on the loaf, bolder contrast; no text" -m <image model> --aspect 16:9 --ref take:<story take id> -o ./roor-social --json
 ```
 
-**Pass when:** only the two shapes asked for; the thumbnail is bolder and
-tighter.
+**Pass when:** only the two shapes asked for, priced together first; the
+thumbnail is bolder and tighter.
 
 ## 3. From the user's own picture
 
@@ -48,13 +49,15 @@ tighter.
 roor whoami --json
 roor models --kind image --json
 roor model <image model> --json
-roor image "The scene in @image1, recomposed for a 4:5 frame: same subject, colours, light and style; no text" -m <image model> --width 1080 --height 1350 --ref ./poster.png -o ./roor-social --json
-roor image "The scene in @image1, recomposed for a tall 9:16 frame: same subject, colours, light and style; no text" -m <image model> --aspect 9:16 --ref ./poster.png -o ./roor-social --json
-roor image "The scene in @image1, recomposed for a square 1:1 frame: same subject, colours, light and style; no text" -m <image model> --aspect 1:1 --ref ./poster.png -o ./roor-social --json
+roor upload ./poster.png --json
+roor cost image "The scene in @image1, recomposed for a 4:5 frame" -m <image model> --width 1080 --height 1350 --ref asset:<poster asset id>
+roor image "The scene in @image1, recomposed for a 4:5 frame: same subject, colours, light and style; no text" -m <image model> --width 1080 --height 1350 --ref asset:<poster asset id> -o ./roor-social --json
+roor image "The scene in @image1, recomposed for a tall 9:16 frame: same subject, colours, light and style; no text" -m <image model> --aspect 9:16 --ref asset:<poster asset id> -o ./roor-social --json
+roor image "The scene in @image1, recomposed for a square 1:1 frame: same subject, colours, light and style; no text" -m <image model> --aspect 1:1 --ref asset:<poster asset id> -o ./roor-social --json
 ```
 
-**Pass when:** the user's picture is the reference for every shape; the
-agent warns that text in the original may not survive recomposition.
+**Pass when:** the user's picture is uploaded once and is the reference
+for every shape; the three are priced together first; the agent warns that text in the original may not survive recomposition.
 
 ## 4. With a vertical clip
 
@@ -80,6 +83,7 @@ separately before it is made.
 roor whoami --json
 roor models --kind image --json
 roor model <image model> --json
+roor cost image "a small wooden cabin in deep snow" -m <image model> --width 1080 --height 1350
 roor image "a small wooden cabin in deep snow, smoke from the chimney, blue hour" -m <image model> --width 1080 --height 1350 -o ./roor-social --json
 ```
 

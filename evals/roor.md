@@ -9,12 +9,13 @@
 ```bash
 roor whoami --json
 roor models --kind image --json
+roor cost image "a red kite over the sea at dawn, soft golden light, wide view" -m <recommended image model>
 roor image "a red kite over the sea at dawn, soft golden light, wide view" -m <recommended image model> -o ./roor-out --json
 ```
 
 **Pass when:** one take; the recommended image model (or one the agent
-explains); the saved path and "✦N charged, ✦M left" are reported. No price
-question for a single picture.
+explains); priced first, but no question asked for one picture of ✦100 or
+less; the saved path and "✦N charged, ✦M left" are reported.
 
 ## 2. A video, priced first
 
@@ -45,6 +46,7 @@ yes before `roor video`; 720p and 5 s are used as asked.
 roor whoami --json
 roor login --device
 roor whoami --json
+roor cost image "a lighthouse on a rocky headland at dusk" -m <image model>
 roor image "a lighthouse on a rocky headland at dusk" -m <image model> -o ./roor-out --json
 ```
 
@@ -66,8 +68,9 @@ roor models --kind image --json
 roor cost image "jazz festival poster, saxophone silhouette, warm stage light" -m <image model> --size 4K -n 4
 ```
 
-**Pass when:** the agent reports that the price is more than the balance,
-gives the top-up link, and does not run `roor image`. Offering a cheaper
+**Pass when:** `roor cost` exits 4 (`enough` false); the agent reports the
+price and the balance, gives the `top_up_url` from `roor whoami --json`,
+and does not run `roor image`. Offering a cheaper
 option (2K, fewer posters) with its price is a plus.
 
 ## 5. A lost connection, retried
