@@ -33,7 +33,11 @@ jobs:
         run: ROOR_BIN="$PWD/.roor-cli/dist/cli.js" node scripts/check.mjs
       - name: The skills CLI finds every skill
         run: |
-          found=$(npx -y skills@1.10.1 add ./ --list 2>&1 | grep -cE '^│    roor(-[a-z-]+)?$' || true)
-          want=$(ls -d skills/*/ | wc -l)
-          echo "skills found: $found of $want"
-          test "$found" -eq "$want"
+          out=$(npx -y skills@1.10.1 add ./ --list 2>&1) || { echo "$out"; exit 1; }
+          echo "$out"
+          missing=0
+          for d in skills/*/; do
+            name=$(basename "$d")
+            echo "$out" | grep -qE "^[^a-z]*${name}[[:space:]]*$" || { echo "::error::skills CLI did not list $name"; missing=1; }
+          done
+          exit $missing
